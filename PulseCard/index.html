@@ -13,13 +13,15 @@ code { font-size: 0.9em; }
 </style>
 </head>
 <body>
+    
+<p><a href="/">back</a></p>
 
 <h1>pulse card</h1>
 
 <p>Hello! This project is a handheld little heartbeat tracker that I can hand out to recruiters and people alike!</p>
 
 <p>Kaden Chirco<br>
-<a href="mailto:kchirco@umich.edu">kchirco@umich.edu</a> &middot; <a href="https://www.linkedin.com/in/kaden-chirco-01a8552b1">LinkedIn</a> &middot; <a href="/resume.pdf">resume</a></p>
+<a href="mailto:kchirco@umich.edu">Email</a> &middot; <a href="https://www.linkedin.com/in/kaden-chirco-01a8552b1">LinkedIn</a> &middot; <a href="/resume.pdf">resume</a></p>
 
 <!-- <img src="images/front.jpg" alt="front of the card"> -->
 
@@ -38,12 +40,12 @@ as blood pumps into your finger, it's possible to track the beats per minute of 
 
 <p>I simulated the front end in LTspice before laying anything out. It takes around 4 seconds to settle after you put your thumb down, mostly from the high-pass time constant.</p>
 
-<!-- <img src="images/schematic.png" alt="schematic"> -->
-<img src="images/ltspice.png" alt="LTspice output">
+<a href="images/schematic.png"><img src="images/schematic.png" alt="schematic"></a>
+<a href="images/ltspice.png"><img src="images/ltspice.png" alt="LTspice output"></a>
 
 <h2>Display</h2>
 
-<p>For the digits, I used 2 LEDs per segment, along with a 180 ohm resistor for each. Then, I use transistors to toggle each segment since the current draw would be too much for the microcontroller.
+<p>For the digits, I used 2 LEDs per segment, along with a 180 ohm resistor for each. I use transistors to toggle each segment since the current draw would be too much for the microcontroller.
 There is only ever one digit lit up at a time, but they are pulsed at such a fast rate that it looks solid.</p>
 
 <p>One thing I didn't expect: a coin cell has around 8 ohms of internal resistance, so lighting a full "8" pulls the rail down by about 0.6 V. That ripple shows up in the analog signal at the scan rate. The fix is to only take ADC samples while the display is blanked between digits.</p>
@@ -56,9 +58,9 @@ There's a UPDI header for programming, but I also included UART headers just in 
 
 <!-- <img src="images/back.jpg" alt="back of the card"> -->
 
-<h2>Files</h2>
+<!-- <h2>Files</h2> -->
 
-<p>Schematic (PDF), Altium project, firmware and LTspice files are <a href="https://github.com/kadenchirco/PersonalSite">on GitHub</a>.</p>
+<!-- <p>Schematic (PDF), Altium project, firmware and LTspice files are <a href="https://github.com/kadenchirco/PersonalSite">on GitHub</a>.</p> -->
 
 </body>
 </html>
