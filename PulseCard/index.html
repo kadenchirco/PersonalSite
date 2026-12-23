@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pulse card</title>
+<style>
+body { max-width: 640px; margin: 40px auto; padding: 0 16px; font: 16px/1.5 Georgia, serif; color: #111; }
+h1, h2 { font-weight: normal; }
+h2 { margin-top: 2em; font-size: 1.2em; }
+img { max-width: 100%; }
+code { font-size: 0.9em; }
+</style>
+</head>
+<body>
+
+<h1>pulse card</h1>
+
+<p>Hello! This project is a handheld little heartbeat tracker that I can hand out to recruiters and people alike!</p>
+
+<p>Kaden Chirco<br>
+<a href="mailto:kchirco@umich.edu">kchirco@umich.edu</a> &middot; <a href="https://www.linkedin.com/in/kaden-chirco-01a8552b1">LinkedIn</a> &middot; <a href="/resume.pdf">resume</a></p>
+
+<!-- <img src="images/front.jpg" alt="front of the card"> -->
+
+<h2>How it works</h2>
+
+<p>By shining a green LED (which can easily pass through the skin) and using a photodiode to detect the minute changes in light response
+as blood pumps into your finger, it's possible to track the beats per minute of your heart!</p>
+
+<ol>
+<li>Transimpedance amp turns photodiode current into a voltage. 1M feedback with 4.7nF across it, so it rolls off around 34 Hz.</li>
+<li>Passive low-pass, 39.8k / 1uF (about 4 Hz), to get rid of noise and 60 Hz pickup.</li>
+<li>Passive high-pass, 1uF / 318k (about 0.5 Hz), referenced to a buffered mid-rail. This strips the DC so only the pulse is left.</li>
+<li>Non-inverting gain stage, 1M / 10k, so about 100x.</li>
+<li>An ATtiny1616 samples it with the ADC and does peak detection in firmware. I originally had a comparator here but the ADC was simpler and more flexible.</li>
+</ol>
+
+<p>I simulated the front end in LTspice before laying anything out. It takes around 4 seconds to settle after you put your thumb down, mostly from the high-pass time constant.</p>
+
+<!-- <img src="images/schematic.png" alt="schematic"> -->
+<img src="images/ltspice.png" alt="LTspice output">
+
+<h2>Display</h2>
+
+<p>For the digits, I used 2 LEDs per segment, along with a 180 ohm resistor for each. Then, I use transistors to toggle each segment since the current draw would be too much for the microcontroller.
+There is only ever one digit lit up at a time, but they are pulsed at such a fast rate that it looks solid.</p>
+
+<p>One thing I didn't expect: a coin cell has around 8 ohms of internal resistance, so lighting a full "8" pulls the rail down by about 0.6 V. That ripple shows up in the analog signal at the scan rate. The fix is to only take ADC samples while the display is blanked between digits.</p>
+
+<h2>Power and board</h2>
+
+<p>Two CR2032s in parallel, no regulator, just a slide switch and 100uF of bulk capacitance. The op-amps and the ATtiny are all fine running straight off the battery.
+4 layer board with a solid ground plane and a battery plane. Everything is hand-solderable (SOIC, SOT-23, 0805), but I used a heat plate for convenience.
+There's a UPDI header for programming, but I also included UART headers just in case.</p>
+
+<!-- <img src="images/back.jpg" alt="back of the card"> -->
+
+<h2>Files</h2>
+
+<p>Schematic (PDF), Altium project, firmware and LTspice files are <a href="https://github.com/kadenchirco/PersonalSite">on GitHub</a>.</p>
+
+</body>
+</html>
